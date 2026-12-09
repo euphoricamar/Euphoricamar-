@@ -1,0 +1,1562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EUPHORIC — Snacks, Chaat, Fulki, Chowmin & Kirana</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #070b14;
+      --bg-card: rgba(255, 255, 255, 0.06);
+      --bg-card-strong: rgba(15, 23, 42, 0.78);
+      --border-glass: rgba(255, 255, 255, 0.14);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent-1: #00f5d4;
+      --accent-2: #7b61ff;
+      --accent-3: #ff6b6b;
+      --accent-gold: #fbbf24;
+      --success: #10b981;
+      --danger: #ef4444;
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow-glow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg-dark);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    /* Ambient Neon Glass Mesh */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(123, 97, 255, 0.24), transparent 36%),
+        radial-gradient(circle at 86% 14%, rgba(0, 245, 212, 0.20), transparent 34%),
+        radial-gradient(circle at 75% 82%, rgba(255, 107, 107, 0.16), transparent 38%),
+        linear-gradient(160deg, #060911 0%, #0b1120 55%, #070b14 100%);
+    }
+
+    .grid-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: radial-gradient(circle at center, black 40%, transparent 90%);
+      pointer-events: none;
+    }
+    .glass {
+      background: var(--bg-card);
+      backdrop-filter: blur(18px) saturate(150%);
+      -webkit-backdrop-filter: blur(18px) saturate(150%);
+      border: 1px solid var(--border-glass);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Top Ticker */
+    .top-ticker {
+      background: rgba(0, 245, 212, 0.08);
+      border-bottom: 1px solid rgba(0, 245, 212, 0.22);
+      color: #a7f3d0;
+      font-size: 12.5px;
+      padding: 8px 16px;
+      text-align: center;
+      letter-spacing: 0.3px;
+    }
+
+    .top-ticker strong {
+      color: var(--accent-1);
+    }
+
+    /* Navbar */
+    header.navbar {
+      position: sticky;
+      top: 12px;
+      z-index: 50;
+      margin: 14px auto 0;
+      border-radius: 999px;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: rgba(10, 16, 30, 0.72);
+      backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-main);
+    }
+
+    .brand-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      background: linear-gradient(90deg, #ffffff 0%, var(--accent-1) 55%, #c4b5fd 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-tag {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1.6px;
+      color: var(--text-muted);
+      display: block;
+      margin-top: -2px;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 600;
+      border-radius: 999px;
+      transition: all 0.22s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-main);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 9px 15px;
+      font-size: 13px;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.13);
+      border-color: rgba(0, 245, 212, 0.45);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-1), #38bdf8 50%, var(--accent-2));
+      color: #041019;
+      font-weight: 700;
+      padding: 10px 18px;
+      font-size: 13.5px;
+      box-shadow: 0 8px 24px rgba(0, 245, 212, 0.28);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(0, 245, 212, 0.42);
+    }
+
+    .badge-count {
+      background: #070b14;
+      color: var(--accent-1);
+      border: 1px solid rgba(0, 245, 212, 0.4);
+      font-size: 11.5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    /* Hero Section */
+    .hero {
+      margin-top: 28px;
+      border-radius: var(--radius-xl);
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 28px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      right: -80px;
+      top: -80px;
+      background: radial-gradient(circle, rgba(0, 245, 212, 0.22), transparent 70%);
+      pointer-events: none;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(123, 97, 255, 0.16);
+      border: 1px solid rgba(123, 97, 255, 0.35);
+      color: #ddd6fe;
+      margin-bottom: 14px;
+    }
+
+    .dot-pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-1);
+      box-shadow: 0 0 12px var(--accent-1);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.65; }
+    }
+
+    .hero h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(32px, 4.6vw, 52px);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, var(--accent-1), #60a5fa, #c084fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 15px;
+      max-width: 580px;
+      margin-bottom: 22px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 17px;
+      color: var(--accent-1);
+    }
+
+    .stat-box span {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+    /* Hero Spotlight Card */
+    .spotlight-card {
+      background: rgba(8, 13, 25, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+    }
+
+    .spotlight-visual {
+      height: 190px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 74px;
+      background: linear-gradient(135deg, rgba(0, 245, 212, 0.14), rgba(123, 97, 255, 0.22));
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      margin-bottom: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .glass-tag {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      background: rgba(7, 11, 20, 0.75);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      color: var(--accent-1);
+      font-weight: 600;
+    }
+
+    /* Controls Bar */
+    .controls-section {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .categories {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .cat-btn {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-muted);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .cat-btn.active, .cat-btn:hover {
+      color: #061018;
+      background: linear-gradient(135deg, var(--accent-1), #7dd3fc);
+      border-color: transparent;
+    }
+
+    .search-box {
+      position: relative;
+      min-width: 250px;
+      flex: 0 1 320px;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text-main);
+      padding: 10px 14px 10px 38px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 13.5px;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent-1);
+      box-shadow: 0 0 0 3px rgba(0, 245, 212, 0.14);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      opacity: 0.65;
+      font-size: 14px;
+    }
+
+    /* Product Grid */
+    .section-header {
+      margin-top: 26px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+
+    .section-header h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 22px;
+    }
+
+    .section-header span {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 18px;
+    }
+
+    .product-card {
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+      position: relative;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(0, 245, 212, 0.42);
+    }
+
+    .product-card.out-of-stock {
+      opacity: 0.62;
+    }
+
+    .thumb {
+      height: 138px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 54px;
+      margin-bottom: 14px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.07), rgba(123, 97, 255, 0.14));
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      position: relative;
+    }
+
+    .cat-chip {
+      position: absolute;
+      top: 9px;
+      left: 9px;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(7, 11, 20, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #cbd5e1;
+    }
+
+    .stock-badge {
+      position: absolute;
+      top: 9px;
+      right: 9px;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .in-stock {
+      background: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .sold-out {
+      background: rgba(239, 68, 68, 0.2);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+
+    .product-title {
+      font-size: 16.5px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .product-desc {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .price {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--accent-1);
+    }
+
+    .unit-note {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .qty-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 999px;
+      padding: 4px 8px;
+    }
+    .qty-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(0, 245, 212, 0.18);
+      color: var(--accent-1);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Drawer & Modal */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 15, 0.72);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+      display: none;
+      justify-content: flex-end;
+    }
+
+    .overlay.open {
+      display: flex;
+    }
+
+    .overlay.center {
+      justify-content: center;
+      align-items: center;
+      padding: 18px;
+    }
+
+    .drawer {
+      width: 100%;
+      max-width: 440px;
+      height: 100%;
+      background: #0b1222;
+      border-left: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 920px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #0b1222;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius-xl);
+      padding: 24px;
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 16px;
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 10px;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    .field input, .field select, .field textarea {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: var(--text-main);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 13.5px;
+      outline: none;
+    }
+
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: var(--accent-1);
+    }
+
+    .bill-box {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin: 14px 0;
+    }
+
+    .bill-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13.5px;
+      margin-bottom: 7px;
+      color: var(--cbd5e1);
+    }
+
+    .bill-row.total {
+      border-top: 1px dashed rgba(255, 255, 255, 0.18);
+      padding-top: 9px;
+      margin-top: 8px;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--accent-1);
+    }
+
+    /* Admin Styles */
+    .admin-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .admin-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 18px;
+    }
+
+    .admin-item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      margin-bottom: 9px;
+      font-size: 13px;
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 12px;
+      border-radius: 999px;
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.18);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+
+    .btn-success {
+      background: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid var(--accent-1);
+      color: var(--text-main);
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 200;
+      opacity: 0;
+      transition: all 0.28s ease;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    footer {
+      margin: 44px 0 32px;
+      padding: 20px;
+      border-radius: var(--radius-lg);
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 12.5px;
+    }
+
+    @media (max-width: 860px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 24px;
+      }
+      .admin-grid-2 {
+        grid-template-columns: 1fr;
+      }
+      header.navbar {
+        border-radius: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg"></div>
+  <div class="grid-overlay"></div>
+
+  <div class="top-ticker">
+    ⚡ <strong>EUPHORIC EXPRESS</strong> — Delivery Radius up to <strong>5 km</strong> • Flat <strong>₹10</strong> Delivery Fee • Fresh Samosa, Chaat, Fulki, Chowmin, Eggs & Kirana
+  </div>
+
+  <div class="container">
+    <!-- Glass Navbar with Custom SVG Logo -->
+    <header class="navbar">
+      <a href="#" class="brand">
+        <!-- Unique Euphoric SVG Logo -->
+        <svg width="42" height="42" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Euphoric Logo">
+          <defs>
+            <linearGradient id="euphGrad1" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#00F5D4"/>
+              <stop offset="55%" stop-color="#38BDF8"/>
+              <stop offset="100%" stop-color="#7B61FF"/>
+            </linearGradient>
+            <linearGradient id="euphGrad2" x1="12" y1="12" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFFFFF"/>
+              <stop offset="100%" stop-color="#A5F3FC"/>
+            </linearGradient>
+          </defs>
+          <rect x="3" y="3" width="42" height="42" rx="14" fill="rgba(255,255,255,0.06)" stroke="url(#euphGrad1)" stroke-width="2.2"/>
+          <path d="M16 15H32M16 24H28M16 33H32" stroke="url(#euphGrad2)" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="34" cy="24" r="3.2" fill="#00F5D4"/>
+        </svg>
+        <div>
+          <span class="brand-name">EUPHORIC</span>
+          <span class="brand-tag">Neo-Local Kitchen & Kirana</span>
+        </div>
+      </a>
+
+      <div class="nav-actions">
+        <button class="btn btn-ghost" onclick="openAdmin()">⚙️ Admin Panel</button>
+        <button class="btn btn-primary" onclick="openCart()">
+          🛒 Cart <span class="badge-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero glass">
+      <div>
+        <div class="pill">
+          <span class="dot-pulse"></span>
+          Tokyo-Clean Glass UI • 5 KM Local Dispatch
+        </div>
+        <h1>Crisp Snacks & Daily Kirana, <span>Delivered Fresh.</span></h1>
+        <p>
+          Order hot <strong>4 Samosa (₹30)</strong>, tangy <strong>Chaat</strong>, zesty <strong>Fulki</strong>, wok-tossed <strong>Chowmin</strong>, fresh <strong>Eggs</strong>, and daily <strong>Kirana</strong> essentials from one sleek local store.
+        </p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="document.getElementById('menuSection').scrollIntoView({behavior:'smooth'})">
+            Explore Menu & Store
+          </button>
+          <button class="btn btn-ghost" onclick="addQuickCombo()">
+            ✨ Add Popular Combo (4 Samosa + Chowmin)
+          </button>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-box">
+            <strong>₹10 Flat</strong>
+            <span>Delivery up to 5 km</span>
+          </div>
+          <div class="stat-box">
+            <strong>4 for ₹30</strong>
+            <span>Signature Samosa pack</span>
+          </div>
+          <div class="stat-box">
+            <strong>Live Admin</strong>
+            <span>Instant stock & price control</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="spotlight-card">
+        <div class="spotlight-visual">
+          🥟🍜
+          <span class="glass-tag">Separate Pack: Snacks • Eggs • Kirana</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <strong style="font-size:15px;">Smart 5 KM Radius Guard</strong>
+          <span style="font-size:12px; color:var(--accent-1); font-weight:700;">ACTIVE</span>
+        </div>
+        <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:10px;">
+          Checkout automatically checks delivery distance (0–5 km) and applies ₹10 delivery fee with instant WhatsApp order summary.
+        </p>
+        <div style="font-size:12px; color:#cbd5e1; background:rgba(255,255,255,0.04); padding:9px 12px; border-radius:10px;">
+          💡 Tip: Combine snacks with eggs or kirana for better value per trip.
+        </div>
+      </div>
+    </section>
+    <!-- Filter & Search Controls -->
+    <section class="controls-section" id="menuSection">
+      <div class="categories" id="categoryTabs">
+        <button class="cat-btn active" data-cat="All" onclick="selectCategory('All', this)">All Items</button>
+        <button class="cat-btn" data-cat="Snacks & Chaat" onclick="selectCategory('Snacks & Chaat', this)">🥟 Snacks & Chaat</button>
+        <button class="cat-btn" data-cat="Fulki & Chowmin" onclick="selectCategory('Fulki & Chowmin', this)">🍜 Fulki & Chowmin</button>
+        <button class="cat-btn" data-cat="Eggs" onclick="selectCategory('Eggs', this)">🥚 Eggs</button>
+        <button class="cat-btn" data-cat="Kirana" onclick="selectCategory('Kirana', this)">🛒 Kirana</button>
+      </div>
+
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Search samosa, fulki, chowmin, egg, atta..." oninput="renderProducts()" />
+      </div>
+    </section>
+
+    <!-- Catalog -->
+    <div class="section-header">
+      <h2 id="catalogTitle">All Store Items</h2>
+      <span id="itemCountLabel"></span>
+    </div>
+    <div class="product-grid" id="productGrid"></div>
+
+    <footer class="glass">
+      <strong>EUPHORIC</strong> • Glassmorphism Local Commerce Template • Built for GitHub Pages • Delivery Zone: 0–5 KM (₹10 Fee)
+    </footer>
+  </div>
+  <!-- Cart & Checkout Drawer -->
+  <div class="overlay" id="cartOverlay" onclick="backdropClose(event, 'cartOverlay')">
+    <div class="drawer">
+      <div class="drawer-head">
+        <h3>🛒 Your Euphoric Bag</h3>
+        <button class="btn btn-ghost btn-sm" onclick="closeCart()">✕</button>
+      </div>
+
+      <div id="cartItemsContainer"></div>
+
+      <div class="field" style="margin-top:14px;">
+        <label>Customer Name *</label>
+        <input type="text" id="custName" placeholder="Enter your name" />
+      </div>
+      <div class="field">
+        <label>Phone / WhatsApp Number *</label>
+        <input type="tel" id="custPhone" placeholder="10-digit mobile number" />
+      </div>
+      <div class="field">
+        <label>Delivery Distance from Shop (Max 5 km) *</label>
+        <select id="deliveryDistance" onchange="renderBill()">
+          <option value="1">Up to 1 km (₹10 Delivery)</option>
+          <option value="2">1 – 2 km (₹10 Delivery)</option>
+          <option value="3">2 – 3 km (₹10 Delivery)</option>
+          <option value="4">3 – 4 km (₹10 Delivery)</option>
+          <option value="5">4 – 5 km (₹10 Delivery)</option>
+          <option value="6">More than 5 km (Outside Zone)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Full Address & Landmark *</label>
+        <textarea id="custAddress" rows="2" placeholder="House/flat no., street, landmark"></textarea>
+      </div>
+
+      <div class="bill-box" id="billBox"></div>
+
+      <button class="btn btn-primary" style="width:100%; padding:13px;" onclick="placeOrder()">
+        🚀 Place Order & Send to WhatsApp
+      </button>
+    </div>
+  </div>
+  <!-- Admin Panel Modal -->
+  <div class="overlay center" id="adminOverlay" onclick="backdropClose(event, 'adminOverlay')">
+    <div class="modal-card">
+      <div class="drawer-head">
+        <div>
+          <h3>⚙️ EUPHORIC Admin Studio</h3>
+          <span style="font-size:12px; color:var(--text-muted);">Add photos/emojis, update prices, toggle stock & view orders</span>
+        </div>
+        <button class="btn btn-ghost btn-sm" onclick="closeAdmin()">✕</button>
+      </div>
+
+      <div id="adminLockBox" style="max-width:360px; margin:20px auto; text-align:center;">
+        <p style="font-size:13.5px; color:var(--text-muted); margin-bottom:12px;">
+          Enter Store Admin PIN (Default: <strong>1234</strong>)
+        </p>
+        <div class="field">
+          <input type="password" id="adminPinInput" placeholder="Enter PIN (1234)" />
+        </div>
+        <button class="btn btn-primary" style="width:100%;" onclick="unlockAdmin()">Unlock Admin Panel</button>
+      </div>
+
+      <div id="adminWorkspace" style="display:none;">
+        <div class="admin-tabs">
+          <button class="cat-btn active" id="tabProducts" onclick="switchAdminTab('products')">📦 Products & Stock</button>
+          <button class="cat-btn" id="tabOrders" onclick="switchAdminTab('orders')">🧾 Orders Log (<span id="orderCountBadge">0</span>)</button>
+          <button class="cat-btn" id="tabSettings" onclick="switchAdminTab('settings')">🏪 Shop & WhatsApp</button>
+        </div>
+
+        <!-- Products Tab -->
+        <div id="adminProductsTab" class="admin-grid-2">
+          <div style="background:rgba(255,255,255,0.03); padding:16px; border-radius:16px; border:1px solid rgba(255,255,255,0.1);">
+            <h4 style="margin-bottom:12px;">Add New Item</h4>
+            <div class="field">
+              <label>Item Name</label>
+              <input type="text" id="newName" placeholder="e.g., Aloo Tikki Chaat" />
+            </div>
+            <div class="field">
+              <label>Category</label>
+              <select id="newCategory">
+                <option value="Snacks & Chaat">Snacks & Chaat</option>
+                <option value="Fulki & Chowmin">Fulki & Chowmin</option>
+                <option value="Eggs">Eggs</option>
+                <option value="Kirana">Kirana</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Price (₹)</label>
+              <input type="number" id="newPrice" placeholder="e.g., 30" min="1" />
+            </div>
+            <div class="field">
+              <label>Unit / Pack Note</label>
+              <input type="text" id="newUnit" placeholder="e.g., 4 pcs / 1 plate / 1 kg" />
+            </div>
+            <div class="field">
+              <label>Emoji Icon OR Image URL</label>
+              <input type="text" id="newVisual" placeholder="🥟 or https://example.com/samosa.jpg" />
+            </div>
+            <div class="field">
+              <label>Short Description</label>
+              <input type="text" id="newDesc" placeholder="Freshly prepared with mint & tamarind chutney" />
+            </div>
+            <button class="btn btn-primary" style="width:100%;" onclick="addProduct()">+ Add to Store</button>
+          </div>
+
+          <div>
+            <h4 style="margin-bottom:12px;">Manage Existing Menu (Instant Stock & Price Edit)</h4>
+            <div id="adminProductList"></div>
+          </div>
+        </div>
+
+        <!-- Orders Tab -->
+        <div id="adminOrdersTab" style="display:none;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <h4>Recent Customer Orders</h4>
+            <button class="btn btn-ghost btn-sm" onclick="clearOrders()">Clear History</button>
+          </div>
+          <div id="adminOrdersList"></div>
+        </div>
+
+        <!-- Settings Tab -->
+        <div id="adminSettingsTab" style="display:none; max-width:500px;">
+          <div class="field">
+            <label>Shop WhatsApp Number (with country code, e.g., 919876543210)</label>
+            <input type="text" id="shopWhatsappInput" placeholder="919999999999" />
+          </div>
+          <div class="field">
+            <label>Delivery Fee (₹)</label>
+            <input type="number" id="deliveryFeeInput" min="0" />
+          </div>
+          <div class="field">
+            <label>Max Delivery Radius (km)</label>
+            <input type="number" id="maxRadiusInput" min="1" max="25" />
+          </div>
+          <button class="btn btn-primary" onclick="saveShopSettings()">Save Store Settings</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const ADMIN_PIN = "1234";
+    const STORAGE_KEYS = {
+      products: "euphoric_products_v1",
+      orders: "euphoric_orders_v1",
+      settings: "euphoric_settings_v1"
+    };
+
+    const DEFAULT_PRODUCTS = [
+      {
+        id: "p1",
+        name: "Classic Crispy Samosa (4 Pcs)",
+        category: "Snacks & Chaat",
+        price: 30,
+        unit: "Pack of 4",
+        visual: "🥟",
+        desc: "Golden spiced potato-peas samosa served with fresh chutney.",
+        inStock: true
+      },
+      {
+        id: "p2",
+        name: "Special Dahi Papdi Chaat",
+        category: "Snacks & Chaat",
+        price: 50,
+        unit: "1 Plate",
+        visual: "🥗",
+        desc: "Crispy papdi, chilled curd, tamarind, sev & chaat masala.",
+        inStock: true
+      },
+      {
+        id: "p3",
+        name: "Masala Fulki / Golgappa (20 Pcs)",
+        category: "Fulki & Chowmin",
+        price: 40,
+        unit: "20 Pcs + Sealed Pani",
+        visual: "🫧",
+        desc: "Puffed puris packed separately with tangy mint-jeera water.",
+        inStock: true
+      },
+      {
+        id: "p4",
+        name: "Street Style Veg Chowmin",
+        category: "Fulki & Chowmin",
+        price: 60,
+        unit: "Full Plate",
+        visual: "🍜",
+        desc: "Hakka-style tossed noodles with crunchy veggies & mild spice.",
+        inStock: true
+      },
+      {
+        id: "p5",
+        name: "Farm Fresh Eggs (6 Pcs)",
+        category: "Eggs",
+        price: 42,
+        unit: "6 Eggs Carton",
+        visual: "🥚",
+        desc: "Carefully packed in protective carton to prevent breakage.",
+        inStock: true
+      },
+      {
+        id: "p6",
+        name: "Farm Fresh Eggs (12 Pcs)",
+        category: "Eggs",
+        price: 80,
+        unit: "1 Dozen Tray",
+        visual: "🪺",
+        desc: "Full dozen fresh eggs packed separately from hot snacks.",
+        inStock: true
+      },
+      {
+        id: "p7",
+        name: "Chakki Fresh Atta (5 kg)",
+        category: "Kirana",
+        price: 185,
+        unit: "5 kg Bag",
+        visual: "🌾",
+        desc: "Soft roti flour for everyday home kitchen needs.",
+        inStock: true
+      },
+      {
+        id: "p8",
+        name: "Refined Cooking Oil (1 L)",
+        category: "Kirana",
+        price: 135,
+        unit: "1 Litre Pouch",
+        visual: "🫙",
+        desc: "Sealed kitchen oil pouch packed in a dedicated kirana bag.",
+        inStock: true
+      }
+    ];
+
+    const DEFAULT_SETTINGS = {
+      whatsapp: "919876543210",
+      deliveryFee: 10,
+      maxRadius: 5
+    };
+
+    let products = loadJSON(STORAGE_KEYS.products, DEFAULT_PRODUCTS);
+    let orders = loadJSON(STORAGE_KEYS.orders, []);
+    let settings = loadJSON(STORAGE_KEYS.settings, DEFAULT_SETTINGS);
+    let cart = {};
+    let activeCategory = "All";
+    let adminUnlocked = false;
+
+    function loadJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : structuredClone(fallback);
+      } catch {
+        return structuredClone(fallback);
+      }
+    }
+
+    function saveJSON(key, val) {
+      localStorage.setItem(key, JSON.stringify(val));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function renderVisual(visual, sizeClass = "emoji") {
+      if (!visual) return "🍽️";
+      const trimmed = visual.trim();
+      if (/^https?:\/\//i.test(trimmed) || trimmed.startsWith("data:image/")) {
+        const h = sizeClass === "admin" ? "38px" : "100%";
+        const w = sizeClass === "admin" ? "38px" : "100%";
+        return `<img src="${trimmed}" alt="Item image" style="width:${w};height:${h};object-fit:cover;border-radius:10px;" onerror="this.outerHTML='🍽️'">`;
+      }
+      return trimmed;
+    }
+
+    function selectCategory(cat, btn) {
+      activeCategory = cat;
+      document.querySelectorAll("#categoryTabs .cat-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      document.getElementById("catalogTitle").textContent = cat === "All" ? "All Store Items" : cat;
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const grid = document.getElementById("productGrid");
+
+      const filtered = products.filter(p => {
+        const matchCat = activeCategory === "All" || p.category === activeCategory;
+        const matchText = !q ||
+          p.name.toLowerCase().includes(q) ||
+          p.desc.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q);
+        return matchCat && matchText;
+      });
+
+      document.getElementById("itemCountLabel").textContent = `${filtered.length} items shown`;
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="glass" style="grid-column:1/-1; padding:30px; text-align:center; border-radius:18px; color:var(--text-muted);">No matching items found. Try another keyword or category.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        const qty = cart[p.id] || 0;
+        const stockBadge = p.inStock
+          ? `<span class="stock-badge in-stock">Available</span>`
+          : `<span class="stock-badge sold-out">Out of Stock</span>`;
+
+        const actionControl = !p.inStock
+          ? `<button class="btn btn-ghost btn-sm" disabled>Unavailable</button>`
+          : qty > 0
+            ? `<div class="qty-controls">
+                 <button class="qty-btn" onclick="changeQty('${p.id}', -1)">−</button>
+                 <span style="font-weight:700; min-width:16px; text-align:center;">${qty}</span>
+                 <button class="qty-btn" onclick="changeQty('${p.id}', 1)">+</button>
+               </div>`
+            : `<button class="btn btn-primary btn-sm" onclick="changeQty('${p.id}', 1)">+ Add</button>`;
+
+        return `
+          <article class="product-card glass ${p.inStock ? "" : "out-of-stock"}">
+            <div>
+              <div class="thumb">
+                <span class="cat-chip">${p.category}</span>
+                ${stockBadge}
+                ${renderVisual(p.visual, "card")}
+              </div>
+              <h3 class="product-title">${escapeHTML(p.name)}</h3>
+              <p class="product-desc">${escapeHTML(p.desc)}</p>
+            </div>
+            <div class="product-footer">
+              <div>
+                <span class="price">₹${p.price}</span>
+                <span class="unit-note">${escapeHTML(p.unit || "")}</span>
+              </div>
+              ${actionControl}
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      updateCartBadge();
+    }
+
+    function changeQty(id, delta) {
+      const prod = products.find(x => x.id === id);
+      if (!prod || !prod.inStock) {
+        showToast("This item is currently out of stock.");
+        return;
+      }
+      const next = (cart[id] || 0) + delta;
+      if (next <= 0) {
+        delete cart[id];
+      } else {
+        cart[id] = next;
+      }
+      renderProducts();
+      renderCartDrawer();
+    }
+
+    function addQuickCombo() {
+      const samosa = products.find(p => p.name.toLowerCase().includes("samosa") && p.inStock);
+      const chowmin = products.find(p => p.name.toLowerCase().includes("chowmin") && p.inStock);
+      if (samosa) cart[samosa.id] = (cart[samosa.id] || 0) + 1;
+      if (chowmin) cart[chowmin.id] = (cart[chowmin.id] || 0) + 1;
+      renderProducts();
+      openCart();
+      showToast("Added Samosa Pack + Chowmin to your bag!");
+    }
+
+    function updateCartBadge() {
+      const totalItems = Object.values(cart).reduce((a, b) => a + b, 0);
+      document.getElementById("cartCount").textContent = totalItems;
+    }
+
+    function openCart() {
+      renderCartDrawer();
+      document.getElementById("cartOverlay").classList.add("open");
+    }
+
+    function closeCart() {
+      document.getElementById("cartOverlay").classList.remove("open");
+    }
+
+    function backdropClose(e, id) {
+      if (e.target.id === id) {
+        document.getElementById(id).classList.remove("open");
+      }
+    }
+
+    function renderCartDrawer() {
+      const container = document.getElementById("cartItemsContainer");
+      const entries = Object.entries(cart).filter(([id, q]) => q > 0 && products.some(p => p.id === id));
+
+      if (!entries.length) {
+        container.innerHTML = `<div style="padding:20px; text-align:center; color:var(--text-muted); background:rgba(255,255,255,0.03); border-radius:14px;">Your bag is empty. Add snacks, eggs, or kirana items.</div>`;
+        renderBill();
+        return;
+      }
+
+      container.innerHTML = entries.map(([id, qty]) => {
+        const p = products.find(x => x.id === id);
+        return `
+          <div class="cart-item">
+            <div>
+              <div style="font-weight:700; font-size:14px;">${escapeHTML(p.name)}</div>
+              <div style="font-size:12px; color:var(--text-muted);">₹${p.price} × ${qty} = <strong style="color:var(--accent-1);">₹${p.price * qty}</strong></div>
+            </div>
+            <div class="qty-controls">
+              <button class="qty-btn" onclick="changeQty('${p.id}', -1)">−</button>
+              <span style="font-weight:700; min-width:16px; text-align:center;">${qty}</span>
+              <button class="qty-btn" onclick="changeQty('${p.id}', 1)">+</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      renderBill();
+    }
+
+    function renderBill() {
+      const dist = Number(document.getElementById("deliveryDistance").value);
+      const subtotal = Object.entries(cart).reduce((sum, [id, qty]) => {
+        const p = products.find(x => x.id === id);
+        return sum + (p ? p.price * qty : 0);
+      }, 0);
+
+      const outOfZone = dist > Number(settings.maxRadius || 5);
+      const fee = subtotal === 0 || outOfZone ? 0 : Number(settings.deliveryFee ?? 10);
+      const grandTotal = subtotal + fee;
+
+      document.getElementById("billBox").innerHTML = `
+        <div class="bill-row"><span>Items Subtotal</span><span>₹${subtotal}</span></div>
+        <div class="bill-row"><span>Delivery Fee (${dist} km)</span><span>${outOfZone ? "<span style='color:#fca5a5;'>Outside 5 km limit</span>" : "₹" + fee}</span></div>
+        <div class="bill-row total"><span>Total Payable</span><span>₹${grandTotal}</span></div>
+      `;
+    }
+    function placeOrder() {
+      const name = document.getElementById("custName").value.trim();
+      const phone = document.getElementById("custPhone").value.trim();
+      const address = document.getElementById("custAddress").value.trim();
+      const dist = Number(document.getElementById("deliveryDistance").value);
+      const maxR = Number(settings.maxRadius || 5);
+
+      const items = Object.entries(cart)
+        .map(([id, qty]) => {
+          const p = products.find(x => x.id === id);
+          return p && qty > 0 ? { id: p.id, name: p.name, price: p.price, qty } : null;
+        })
+        .filter(Boolean);
+
+      if (!items.length) return showToast("Please add at least one item first.");
+      if (dist > maxR) return showToast(`Delivery is available only up to ${maxR} km.`);
+      if (!name || !phone || !address) return showToast("Please fill name, phone, and address.");
+
+      const subtotal = items.reduce((s, i) => s + i.price * i.qty, 0);
+      const fee = Number(settings.deliveryFee ?? 10);
+      const total = subtotal + fee;
+
+      const orderObj = {
+        id: "EUP-" + Math.floor(100000 + Math.random() * 900000),
+        time: new Date().toLocaleString(),
+        name,
+        phone,
+        address,
+        distanceKm: dist,
+        items,
+        subtotal,
+        fee,
+        total
+      };
+
+      orders.unshift(orderObj);
+      saveJSON(STORAGE_KEYS.orders, orders);
+
+      const lines = [
+        `*NEW ORDER — EUPHORIC (${orderObj.id})*`,
+        `Name: ${name}`,
+        `Phone: ${phone}`,
+        `Distance: ${dist} km`,
+        `Address: ${address}`,
+        `--- Items ---`,
+        ...items.map(i => `• ${i.name} x${i.qty} = ₹${i.price * i.qty}`),
+        `Items Total: ₹${subtotal}`,
+        `Delivery Fee: ₹${fee}`,
+        `*Grand Total: ₹${total}*`
+      ];
+
+      const waNumber = (settings.whatsapp || "919876543210").replace(/\D/g, "");
+      const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(lines.join("\n"))}`;
+
+      cart = {};
+      renderProducts();
+      renderCartDrawer();
+      renderAdminOrders();
+      closeCart();
+      showToast(`Order ${orderObj.id} saved! Opening WhatsApp...`);
+      window.open(waUrl, "_blank", "noopener,noreferrer");
+    }
+
+    /* Admin Functions */
+    function openAdmin() {
+      document.getElementById("adminOverlay").classList.add("open");
+      if (adminUnlocked) {
+        document.getElementById("adminLockBox").style.display = "none";
+        document.getElementById("adminWorkspace").style.display = "block";
+        refreshAdminViews();
+      } else {
+        document.getElementById("adminLockBox").style.display = "block";
+        document.getElementById("adminWorkspace").style.display = "none";
+      }
+    }
+
+    function closeAdmin() {
+      document.getElementById("adminOverlay").classList.remove("open");
+    }
+
+    function unlockAdmin() {
+      const pin = document.getElementById("adminPinInput").value.trim();
+      if (pin === ADMIN_PIN) {
+        adminUnlocked = true;
+        document.getElementById("adminLockBox").style.display = "none";
+        document.getElementById("adminWorkspace").style.display = "block";
+        refreshAdminViews();
+        showToast("Admin panel unlocked");
+      } else {
+        showToast("Incorrect PIN. Default PIN is 1234.");
+      }
+    }
+
+    function switchAdminTab(tab) {
+      ["products", "orders", "settings"].forEach(t => {
+        document.getElementById("admin" + capitalize(t) + "Tab").style.display = t === tab ? (t === "products" ? "grid" : "block") : "none";
+        document.getElementById("tab" + capitalize(t)).classList.toggle("active", t === tab);
+      });
+      refreshAdminViews();
+    }
+
+    function refreshAdminViews() {
+      renderAdminProducts();
+      renderAdminOrders();
+      document.getElementById("shopWhatsappInput").value = settings.whatsapp || "";
+      document.getElementById("deliveryFeeInput").value = settings.deliveryFee ?? 10;
+      document.getElementById("maxRadiusInput").value = settings.maxRadius ?? 5;
+      document.getElementById("orderCountBadge").textContent = orders.length;
+    }
+
+    function addProduct() {
+      const name = document.getElementById("newName").value.trim();
+      const category = document.getElementById("newCategory").value;
+      const price = Number(document.getElementById("newPrice").value);
+      const unit = document.getElementById("newUnit").value.trim() || "1 Unit";
+      const visual = document.getElementById("newVisual").value.trim() || "🍽️";
+      const desc = document.getElementById("newDesc").value.trim() || "Freshly stocked at Euphoric.";
+
+      if (!name || !price || price <= 0) {
+        return showToast("Enter valid item name and price.");
+      }
+
+      products.unshift({
+        id: "p_" + Date.now(),
+        name,
+        category,
+        price,
+        unit,
+        visual,
+        desc,
+        inStock: true
+      });
+
+      saveJSON(STORAGE_KEYS.products, products);
+      ["newName", "newPrice", "newUnit", "newVisual", "newDesc"].forEach(id => document.getElementById(id).value = "");
+      renderProducts();
+      renderAdminProducts();
+      showToast("Item added to Euphoric store!");
+    }
+
+    function toggleStock(id) {
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      p.inStock = !p.inStock;
+      if (!p.inStock) delete cart[id];
+      saveJSON(STORAGE_KEYS.products, products);
+      renderProducts();
+      renderAdminProducts();
+      showToast(`${p.name} marked ${p.inStock ? "Available" : "Out of Stock"}`);
+    }
+
+    function editPrice(id) {
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      const val = prompt(`New price (₹) for ${p.name}:`, p.price);
+      if (val === null) return;
+      const num = Number(val);
+      if (!num || num <= 0) return showToast("Enter a valid positive price.");
+      p.price = num;
+      saveJSON(STORAGE_KEYS.products, products);
+      renderProducts();
+      renderAdminProducts();
+      showToast("Price updated!");
+    }
+
+    function deleteProduct(id) {
+      products = products.filter(x => x.id !== id);
+      delete cart[id];
+      saveJSON(STORAGE_KEYS.products, products);
+      renderProducts();
+      renderAdminProducts();
+      showToast("Item removed.");
+    }
+
+    function renderAdminProducts() {
+      const el = document.getElementById("adminProductList");
+      el.innerHTML = products.map(p => `
+        <div class="admin-item-row">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span style="font-size:24px;">${renderVisual(p.visual, "admin")}</span>
+            <div>
+              <div style="font-weight:700;">${escapeHTML(p.name)}</div>
+              <div style="font-size:11.5px; color:var(--text-muted);">${p.category} • <strong>₹${p.price}</strong> • ${p.inStock ? "In Stock" : "Out of Stock"}</div>
+            </div>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn btn-ghost btn-sm" onclick="editPrice('${p.id}')">₹ Edit</button>
+            <button class="btn btn-sm ${p.inStock ? "btn-danger" : "btn-success"}" onclick="toggleStock('${p.id}')">
+              ${p.inStock ? "Stock Off" : "Stock On"}
+            </button>
+            <button class="btn btn-danger btn-sm" onclick="deleteProduct('${p.id}')">🗑</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderAdminOrders() {
+      const el = document.getElementById("adminOrdersList");
+      document.getElementById("orderCountBadge").textContent = orders.length;
+      if (!orders.length) {
+        el.innerHTML = `<div style="padding:20px; text-align:center; color:var(--text-muted); background:rgba(255,255,255,0.03); border-radius:14px;">No orders placed yet.</div>`;
+        return;
+      }
+      el.innerHTML = orders.map(o => `
+        <div class="admin-item-row" style="align-items:flex-start; flex-direction:column;">
+          <div style="width:100%; display:flex; justify-content:space-between; gap:10px;">
+            <strong>${o.id} — ${escapeHTML(o.name)} (${escapeHTML(o.phone)})</strong>
+            <span style="color:var(--accent-1); font-weight:800;">₹${o.total}</span>
+          </div>
+          <div style="font-size:12px; color:var(--text-muted);">${o.time} • ${o.distanceKm} km • ${escapeHTML(o.address)}</div>
+          <div style="font-size:12.5px; margin-top:4px;">${o.items.map(i => `${escapeHTML(i.name)} ×${i.qty}`).join(", ")}</div>
+        </div>
+      `).join("");
+    }
+
+    function clearOrders() {
+      orders = [];
+      saveJSON(STORAGE_KEYS.orders, orders);
+      renderAdminOrders();
+      showToast("Order log cleared.");
+    }
+
+    function saveShopSettings() {
+      settings.whatsapp = document.getElementById("shopWhatsappInput").value.trim() || "919876543210";
+      settings.deliveryFee = Math.max(0, Number(document.getElementById("deliveryFeeInput").value));
+      settings.maxRadius = Math.max(1, Number(document.getElementById("maxRadiusInput").value) || 5);
+      saveJSON(STORAGE_KEYS.settings, settings);
+      renderBill();
+      showToast("Store settings saved!");
+    }
+
+    function capitalize(s) {
+      return s.charAt(0).toUpperCase() + s.slice(1);
+    }
+
+    function escapeHTML(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    renderProducts();
+  </script>
+</body>
+</html>
